@@ -51,7 +51,10 @@ class TenableioConnector(BaseConnector):
     @staticmethod
     def _validate_scan_timeout(action_result, value):
         try:
-            if value >= TENABLE_IO_MIN_PARAM_SCAN_TIMEOUT and value <= TENABLE_IO_MAX_PARAM_SCAN_TIMEOUT:
+            if (
+                value >= TENABLE_IO_MIN_PARAM_SCAN_TIMEOUT
+                and value <= TENABLE_IO_MAX_PARAM_SCAN_TIMEOUT
+            ):
                 return phantom.APP_SUCCESS
         except:
             pass
@@ -73,7 +76,9 @@ class TenableioConnector(BaseConnector):
             self._client.scans.list(None, datetime.now())
         except Exception as ex:
             self.save_progress(str(ex))
-            return action_result.set_status(phantom.APP_ERROR, TENABLE_IO_MESSAGE_TEST_CONNECTIVITY_FAILED)
+            return action_result.set_status(
+                phantom.APP_ERROR, TENABLE_IO_MESSAGE_TEST_CONNECTIVITY_FAILED
+            )
 
         self.save_progress(TENABLE_IO_MESSAGE_TEST_CONNECTIVITY_PASSED)
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -94,7 +99,9 @@ class TenableioConnector(BaseConnector):
             self.debug_print("End _handle_list_policies")
             return action_result.set_status(phantom.APP_SUCCESS)
         except:
-            return action_result.set_status(phantom.APP_ERROR, TENABLE_IO_MESSAGE_LIST_POLICIES_FAILED)
+            return action_result.set_status(
+                phantom.APP_ERROR, TENABLE_IO_MESSAGE_LIST_POLICIES_FAILED
+            )
 
     def _handle_list_scans(self, param):
         self.debug_print("Start _handle_list_scans")
@@ -138,7 +145,9 @@ class TenableioConnector(BaseConnector):
             self.debug_print("End _handle_list_scanners")
             return action_result.set_status(phantom.APP_SUCCESS)
         except:
-            return action_result.set_status(phantom.APP_ERROR, TENABLE_IO_MESSAGE_LIST_SCANNERS_FAILED)
+            return action_result.set_status(
+                phantom.APP_ERROR, TENABLE_IO_MESSAGE_LIST_SCANNERS_FAILED
+            )
 
     def _handle_delete_scan(self, param):
         self.debug_print("Start _handle_delete_scan")
@@ -151,14 +160,20 @@ class TenableioConnector(BaseConnector):
                 raise ValueError
             self._client.scans.delete(encoded_scan_id)
 
-            action_result.add_data({TENABLE_IO_OUTPUT_SCAN_ID: scan_id, TENABLE_IO_OUTPUT_DELETE_STATUS: True})
+            action_result.add_data(
+                {TENABLE_IO_OUTPUT_SCAN_ID: scan_id, TENABLE_IO_OUTPUT_DELETE_STATUS: True}
+            )
             summary = action_result.update_summary({})
             summary[TENABLE_IO_OUTPUT_DELETE_STATUS] = True
 
             self.debug_print("End _handle_delete_scan")
-            return action_result.set_status(phantom.APP_SUCCESS, TENABLE_IO_MESSAGE_DELETE_SCAN_COMPLETED)
+            return action_result.set_status(
+                phantom.APP_SUCCESS, TENABLE_IO_MESSAGE_DELETE_SCAN_COMPLETED
+            )
         except:
-            return action_result.set_status(phantom.APP_ERROR, TENABLE_IO_MESSAGE_DELETE_SCAN_FAILED)
+            return action_result.set_status(
+                phantom.APP_ERROR, TENABLE_IO_MESSAGE_DELETE_SCAN_FAILED
+            )
 
     def _stop_abandoned_scan(self, scan_id):
         try:
@@ -174,7 +189,9 @@ class TenableioConnector(BaseConnector):
         try:
             # Create scan
             scan_name = param.get(TENABLE_IO_PARAM_SCAN_NAME, TENABLE_IO_DEFAULT_SCAN_NAME)
-            scan_timeout = param.get(TENABLE_IO_PARAM_SCAN_TIMEOUT, TENABLE_IO_DEFAULT_SCAN_RUNNING_TIMEOUT)
+            scan_timeout = param.get(
+                TENABLE_IO_PARAM_SCAN_TIMEOUT, TENABLE_IO_DEFAULT_SCAN_RUNNING_TIMEOUT
+            )
             scanner_id = param.get(TENABLE_IO_PARAM_SCANNER_ID)
             target_to_scan = param[TENABLE_IO_PARAM_TARGET_TO_SCAN]
             policy_id = param[TENABLE_IO_PARAM_POLICY_ID]
@@ -186,7 +203,9 @@ class TenableioConnector(BaseConnector):
                 return action_result.get_status()
 
             self.save_progress(TENABLE_IO_MESSAGE_CREATING_SCAN, target_to_scan)
-            scan = self._client.scans.create(name=scan_name, policy=policy_id, targets=[target_to_scan], scanner=scanner_id)
+            scan = self._client.scans.create(
+                name=scan_name, policy=policy_id, targets=[target_to_scan], scanner=scanner_id
+            )
 
             summary = action_result.update_summary({})
             summary[TENABLE_IO_OUTPUT_SCAN_ID] = scan["id"]
@@ -197,7 +216,11 @@ class TenableioConnector(BaseConnector):
             launched_scan_id = scan["id"]
 
             # Poll until scan status indicates complete or timeout
-            @backoff.on_exception(backoff.expo, errors.TooManyRequestsError, max_time=TENABLE_IO_DEFAULT_SCAN_STATUS_RATE_LIMITING_TIMEOUT)
+            @backoff.on_exception(
+                backoff.expo,
+                errors.TooManyRequestsError,
+                max_time=TENABLE_IO_DEFAULT_SCAN_STATUS_RATE_LIMITING_TIMEOUT,
+            )
             @backoff.on_predicate(
                 backoff.constant,
                 lambda status: status not in TENABLE_IO_TERMINAL_SCAN_STATUS,
@@ -217,13 +240,17 @@ class TenableioConnector(BaseConnector):
             if scan_status == TENABLE_IO_SCAN_STATUS_COMPLETE:
                 self.save_progress(TENABLE_IO_MESSAGE_SCAN_COMPLETED)
             else:
-                error_messages.append(TENABLE_IO_MESSAGE_SCAN_DID_NOT_COMPLETE.format(scan_timeout, scan_status))
+                error_messages.append(
+                    TENABLE_IO_MESSAGE_SCAN_DID_NOT_COMPLETE.format(scan_timeout, scan_status)
+                )
                 if launched_scan_id is not None:
                     self._stop_abandoned_scan(launched_scan_id)
                     launched_scan_id = None
 
             # Get scan details
-            self.save_progress(TENABLE_IO_MESSAGE_GETTING_SCAN_DETAILS, scan["id"], scan_instance_uuid)
+            self.save_progress(
+                TENABLE_IO_MESSAGE_GETTING_SCAN_DETAILS, scan["id"], scan_instance_uuid
+            )
             scan_details = self._client.scans.results(scan["id"], None, scan_instance_uuid)
             hosts = scan_details.get("hosts", [])
 
@@ -233,7 +260,9 @@ class TenableioConnector(BaseConnector):
                     action_result.add_data(host)
 
                 summary[TENABLE_IO_OUTPUT_TOTAL_VULNS] = sum(
-                    host[severity] for host in hosts for severity in TENABLE_IO_VULNERABILITY_SEVERITIES_FOR_SUMMARY
+                    host[severity]
+                    for host in hosts
+                    for severity in TENABLE_IO_VULNERABILITY_SEVERITIES_FOR_SUMMARY
                 )
             else:
                 error_messages.append(TENABLE_IO_MESSAGE_SCAN_RESPONSE_IS_EMPTY)
@@ -246,7 +275,9 @@ class TenableioConnector(BaseConnector):
         except Exception as e:
             if launched_scan_id is not None:
                 self._stop_abandoned_scan(launched_scan_id)
-            message = " ".join([TENABLE_IO_MESSAGE_SCAN_ENDPOINT_FAILED, str(e)])[:TENABLE_IO_MAX_ERROR_MESSAGE_LENGTH]
+            message = " ".join([TENABLE_IO_MESSAGE_SCAN_ENDPOINT_FAILED, str(e)])[
+                :TENABLE_IO_MAX_ERROR_MESSAGE_LENGTH
+            ]
             return action_result.set_status(phantom.APP_ERROR, message)
 
     def handle_action(self, param):
@@ -311,7 +342,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
@@ -344,7 +377,13 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, data=data, headers=headers, timeout=TENABLE_IO_DEFAULT_REQUEST_TIMEOUT)
+            r2 = requests.post(
+                login_url,
+                verify=verify,
+                data=data,
+                headers=headers,
+                timeout=TENABLE_IO_DEFAULT_REQUEST_TIMEOUT,
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))

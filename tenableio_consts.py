@@ -32,8 +32,12 @@ TENABLE_IO_PARAM_SCAN_TIMEOUT = "scan_timeout"
 TENABLE_IO_PARAM_SCAN_ID = "scan_id"
 TENABLE_IO_PARAM_SCANNER_ID = "scanner_id"
 
-TENABLE_IO_MESSAGE_INVALID_VALUE = "Invalid value specified for {}. Value must be between {} and {}."
-TENABLE_IO_MESSAGE_BAD_ASSET_CONFIG = "Please provide values for Access Key and Secret Key in asset configuration"
+TENABLE_IO_MESSAGE_INVALID_VALUE = (
+    "Invalid value specified for {}. Value must be between {} and {}."
+)
+TENABLE_IO_MESSAGE_BAD_ASSET_CONFIG = (
+    "Please provide values for Access Key and Secret Key in asset configuration"
+)
 TENABLE_IO_MESSAGE_CREATING_CLIENT = "Creating tenable.io client"
 TENABLE_IO_MESSAGE_FAILED_TO_CREATE_CLIENT = "Could not create tenable.io client"
 TENABLE_IO_MESSAGE_CONNECTING_TO_ENDPOINT = "Connecting to endpoint"
@@ -46,7 +50,9 @@ TENABLE_IO_MESSAGE_LIST_SCANNERS_FAILED = "List Scanners Failed."
 TENABLE_IO_MESSAGE_CREATING_SCAN = "Creating scan against: {}"
 TENABLE_IO_MESSAGE_LAUNCHING_SCAN = "Launching scan against {} using {}"
 TENABLE_IO_MESSAGE_WAITING_FOR_SCAN = "Waiting for scan to complete. Current status: {}"
-TENABLE_IO_MESSAGE_SCAN_DID_NOT_COMPLETE = "Scan was not successful within {} seconds. Last status: {}."
+TENABLE_IO_MESSAGE_SCAN_DID_NOT_COMPLETE = (
+    "Scan was not successful within {} seconds. Last status: {}."
+)
 TENABLE_IO_MESSAGE_SCAN_RESPONSE_IS_EMPTY = "Response is empty. Please check the input parameters."
 TENABLE_IO_MESSAGE_SCAN_COMPLETED = "Scan completed"
 TENABLE_IO_MESSAGE_GETTING_SCAN_DETAILS = "Getting details for scan {} using scan instance {}"
@@ -76,4 +82,6 @@ TENABLE_IO_DEFAULT_REQUEST_TIMEOUT = 60  # in seconds
 TENABLE_IO_MIN_PARAM_SCAN_TIMEOUT = 0  # in seconds
 TENABLE_IO_MAX_PARAM_SCAN_TIMEOUT = 4 * TENABLE_IO_DEFAULT_SCAN_RUNNING_TIMEOUT  # in seconds
 
-TENABLE_IO_MAX_ERROR_MESSAGE_LENGTH = 900  # SOAR UI doesn't properly display the beginning of long lines
+TENABLE_IO_MAX_ERROR_MESSAGE_LENGTH = (
+    900  # SOAR UI doesn't properly display the beginning of long lines
+)
