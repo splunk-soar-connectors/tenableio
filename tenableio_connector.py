@@ -21,7 +21,8 @@ from urllib.parse import quote
 import backoff
 import phantom.app as phantom
 import requests
-from dateutil.parser import ParserError, parse as dateutil_parse
+from dateutil.parser import ParserError
+from dateutil.parser import parse as dateutil_parse
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 from restfly import errors
