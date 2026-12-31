@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 1.1.0 <br>
 Product Vendor: Tenable <br>
 Product Name: Tenable.io <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 This app integrates with the Tenable.io API to provide endpoint-based investigative actions
 
