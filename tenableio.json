@@ -12,11 +12,11 @@
     "product_version_regex": ".*",
     "publisher": "Splunk",
     "license": "Copyright (c) 2022-2026 Splunk Inc.",
-    "app_version": "1.1.0",
+    "app_version": "1.1.1",
     "latest_tested_versions": [
         "Cloud, April 4th 2025"
     ],
-    "utctime_updated": "2026-12-30T05:46:18.193955Z",
+    "utctime_updated": "2026-12-31T04:30:10.541564Z",
     "package_name": "phantom_tenableio",
     "main_module": "tenableio_connector.py",
     "min_phantom_version": "7.0.0",
