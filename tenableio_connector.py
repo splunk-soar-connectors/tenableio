@@ -57,7 +57,7 @@ class TenableioConnector(BaseConnector):
                 and value <= consts.TENABLE_IO_MAX_PARAM_SCAN_TIMEOUT
             ):
                 return phantom.APP_SUCCESS
-        except:
+        except BaseException:
             pass
 
         return action_result.set_status(
@@ -99,7 +99,7 @@ class TenableioConnector(BaseConnector):
 
             self.debug_print("End _handle_list_policies")
             return action_result.set_status(phantom.APP_SUCCESS)
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, consts.TENABLE_IO_MESSAGE_LIST_POLICIES_FAILED
             )
@@ -129,7 +129,7 @@ class TenableioConnector(BaseConnector):
             return action_result.set_status(
                 phantom.APP_ERROR, consts.TENABLE_IO_MESSAGE_INVALID_DATETIME
             )
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, consts.TENABLE_IO_MESSAGE_LIST_SCANS_FAILED
             )
@@ -149,7 +149,7 @@ class TenableioConnector(BaseConnector):
 
             self.debug_print("End _handle_list_scanners")
             return action_result.set_status(phantom.APP_SUCCESS)
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, consts.TENABLE_IO_MESSAGE_LIST_SCANNERS_FAILED
             )
@@ -178,7 +178,7 @@ class TenableioConnector(BaseConnector):
             return action_result.set_status(
                 phantom.APP_SUCCESS, consts.TENABLE_IO_MESSAGE_DELETE_SCAN_COMPLETED
             )
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, consts.TENABLE_IO_MESSAGE_DELETE_SCAN_FAILED
             )
