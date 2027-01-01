@@ -1,4 +1,4 @@
-# File: tenableio_consts.py
+# This source file is tenableio_consts.py.
 #
 # Copyright (c) 2022-2026 Splunk Inc.
 #

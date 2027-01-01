@@ -1,4 +1,4 @@
-# File: tenableio_connector.py
+# This source file is tenableio_connector.py.
 #
 # Copyright (c) 2022-2026 Splunk Inc.
 #
